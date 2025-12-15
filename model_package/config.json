@@ -1,0 +1,145 @@
+{
+  "model_algorithm": "text_embedding_rerank",
+  "model_type": "Image",
+  "metrics": {
+    "accuracy": 0.0
+  },
+  "apis": [
+    {
+      "url": "/health",
+      "method": "get",
+      "response": {
+        "Content-type": "application/json",
+        "data": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            },
+            "health": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "url": "/embed",
+      "method": "post",
+      "request": {
+        "Content-type": "application/json",
+        "data": {
+          "type": "object",
+          "required": [
+            "texts"
+          ],
+          "properties": {
+            "texts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "max_length": {
+              "type": "integer"
+            },
+            "normalize": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "response": {
+        "Content-type": "application/json",
+        "data": {
+          "type": "object",
+          "properties": {
+            "dim": {
+              "type": "integer"
+            },
+            "embeddings": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "url": "/rerank",
+      "method": "post",
+      "request": {
+        "Content-type": "application/json",
+        "data": {
+          "type": "object",
+          "required": [
+            "query",
+            "documents"
+          ],
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "documents": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "instruction": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "max_length": {
+              "type": "integer"
+            },
+            "return_sorted": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "response": {
+        "Content-type": "application/json",
+        "data": {
+          "type": "object",
+          "properties": {
+            "results": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "index": {
+                    "type": "integer"
+                  },
+                  "document": {
+                    "type": "string"
+                  },
+                  "score": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "health": {
+    "check_method": "HTTP",
+    "protocol": "http",
+    "url": "/health",
+    "period_seconds": "5",
+    "failure_threshold": "10"
+  },
+  "dependencies": []
+}
+

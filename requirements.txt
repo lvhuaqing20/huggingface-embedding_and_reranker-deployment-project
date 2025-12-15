@@ -1,0 +1,5 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+accelerate>=0.30
+numpy>=1.26
+transformers>=4.51.0

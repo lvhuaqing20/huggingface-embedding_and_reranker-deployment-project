@@ -1,0 +1,8 @@
+# Ascend NPU 侧常用依赖（用于修复 torch_npu/TE/AOE 的 Python 依赖缺失）
+decorator
+attrs
+cloudpickle
+tornado
+ml-dtypes
+scipy
+
